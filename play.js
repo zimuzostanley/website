@@ -119,33 +119,3 @@ const say = (id, text, good = false) => {
   $('x').addEventListener('input', draw);
   draw();
 }
-
-// Languages: the app itself, playing only while it's on screen. A tap stops it.
-{
-  const button = $('overhear');
-  const video = button.querySelector('video');
-  const dark = matchMedia('(prefers-color-scheme: dark)');
-  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  const update = () => {
-    if (seen && !stopped) video.play().catch(() => {});
-    else video.pause();
-    button.ariaLabel = stopped ? 'Play the video' : 'Pause the video';
-  };
-  const dress = () => {
-    const look = dark.matches ? '-dark' : '';
-    video.poster = `img/overhear${look}.jpg`;
-    video.src = `img/overhear${look}.mp4`;
-    update();
-  };
-  dark.addEventListener('change', dress);
-  button.addEventListener('click', () => {
-    stopped = !stopped;
-    update();
-  });
-  new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
-    update();
-  }, { threshold: 0.25 }).observe(button);
-  dress();
-}
