@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zim</title>
+<meta name="description" content="Apps for learning chess, poker, piano, maths and languages. Try a bit of each.">
+<meta property="og:title" content="Zim">
+<meta property="og:description" content="Apps for learning chess, poker, piano, maths and languages. Try a bit of each.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1316" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="play.js"></script>
+</head>
+<body>
+<header>
+  <h1>Hi, I’m Zim.</h1>
+  <p>When I want to learn something, I end up making an app for it. Here’s a bit of each one to play with.</p>
+  <p class="links"><a href="https://github.com/zimuzostanley">GitHub</a><a href="#more">Other things I’ve made</a></p>
+</header>
+
+<main>
+  <article>
+    <div class="about">
+      <h2><img src="img/overboard.svg" alt="" width="40" height="40">Overboard</h2>
+      <p>Chess. Play the computer or bring your own games, find the move you missed, and have it explained.</p>
+      <a href="https://overboard.coach">overboard.coach</a>
+    </div>
+    <div class="try">
+      <div id="chess" class="board" role="group" aria-label="Chess board"></div>
+      <p id="chess-say" role="status">You’re white. Where does the rook go to win right now?</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="about">
+      <h2><img src="img/overhand.svg" alt="" width="40" height="40">Overhand</h2>
+      <p>Poker, from never having played. Five opponents, each with a habit to figure out, and a coach that shows its working.</p>
+      <a href="https://overhandpoker.pages.dev">overhandpoker.pages.dev</a>
+    </div>
+    <div class="try">
+      <div id="poker" class="hands"></div>
+      <p id="poker-say" role="status">Which hand wins?</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="about">
+      <h2><img src="img/overagain.svg" alt="" width="40" height="40">Overagain</h2>
+      <p>Piano. Practise from your own sheet music, one bar at a time, until it sticks.</p>
+      <a href="https://overagain.app">overagain.app</a>
+    </div>
+    <div class="try">
+      <div id="piano" class="piano" role="group" aria-label="Piano keys"></div>
+      <p id="piano-say" role="status">Play the yellow key. It makes a sound.</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="about">
+      <h2><img src="img/overlearn.svg" alt="" width="40" height="40">Overlearn</h2>
+      <p>Maths and computer science. Problems at your level that don’t run out, and pictures that move.</p>
+      <a href="https://overlearn.overboard.workers.dev">overlearn.overboard.workers.dev</a>
+    </div>
+    <div class="try">
+      <svg id="curve" viewBox="0 0 280 200" role="img" aria-label="The curve y equals x squared, with a line touching it"></svg>
+      <input id="x" type="range" min="-2" max="2" step="0.1" value="0.5" aria-label="Where the line touches the curve">
+      <p id="curve-say" role="status"></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="about">
+      <h2><img src="img/overhear.svg" alt="" width="40" height="40">Overhear</h2>
+      <p>Languages, by listening to short stories. Tap a word you don’t know and carry on.</p>
+      <p class="stores"><a href="https://play.google.com/store/apps/details?id=here.overhear">Android</a><a href="https://apps.apple.com/app/id6841901808">iPhone</a></p>
+    </div>
+    <div class="try">
+      <p id="story" class="story" lang="ru"></p>
+      <p id="story-say" role="status">Tap a word.</p>
+    </div>
+  </article>
+</main>
+
+<section id="more">
+  <h2>Other things I’ve made</h2>
+  <div class="lists">
+    <div>
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="https://zimuzostanley.github.io/page-to-musicxml/">Page to MusicXML</a><span>Turns a photo of sheet music into a file you can edit</span></li>
+        <li><a href="https://github.com/zimuzostanley/pt-perfetto">pt-perfetto</a><span>Every function call a program makes, as a trace</span></li>
+        <li><a href="https://github.com/fiveapplesonthetable/lockdex">lockdex</a><span>Finds deadlocks in Android code without running it</span></li>
+        <li><a href="https://github.com/fiveapplesonthetable/scry2">scry2</a><span>Fast code search for all of Android</span></li>
+        <li><a href="https://github.com/fiveapplesonthetable/trace-flipper">trace-flipper</a><span>Flip through Perfetto traces like slides</span></li>
+        <li><a href="https://github.com/fiveapplesonthetable/trace-sonify">trace-sonify</a><span>Hear what a trace sounds like</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Books, free to read</h3>
+      <ul>
+        <li><a href="https://github.com/fiveapplesonthetable/calculus-from-the-ground-up">Calculus</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/linear-algebra-from-the-ground-up">Linear algebra</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/probability-from-the-ground-up">Probability</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/algorithms-from-the-ground-up">Algorithms</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/graph-algorithms-from-the-ground-up">Graph algorithms</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/networking-from-the-ground-up">Networking</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/cryptography-from-the-ground-up">Cryptography</a></li>
+        <li><a href="https://github.com/fiveapplesonthetable/signal-processing-from-the-ground-up">Signal processing</a></li>
+        <li><a href="https://github.com/zimuzostanley/cpp-algos">Modern C++</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</body>
+</html>
