@@ -120,19 +120,32 @@ const say = (id, text, good = false) => {
   draw();
 }
 
-// A story: tap what you don't know.
+// Languages: the app itself, playing only while it's on screen. A tap stops it.
 {
-  const words = [['Кошка', 'the cat'], ['снова', 'again'], ['съела', 'ate'], ['мой', 'my'], ['завтрак', 'breakfast']];
-  const seen = new Set();
-  const buttons = words.map(([word, means], i) =>
-    make('button', {
-      type: 'button',
-      onclick: () => {
-        seen.add(i);
-        buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-        const all = seen.size === words.length;
-        say('story-say', all ? 'The cat ate my breakfast again.' : means, all);
-      },
-    }, word));
-  $('story').append(...buttons.flatMap((b, i) => [b, i < words.length - 1 ? ' ' : '.']));
+  const button = $('overhear');
+  const video = button.querySelector('video');
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  const update = () => {
+    if (seen && !stopped) video.play().catch(() => {});
+    else video.pause();
+    button.ariaLabel = stopped ? 'Play the video' : 'Pause the video';
+  };
+  const dress = () => {
+    const look = dark.matches ? '-dark' : '';
+    video.poster = `img/overhear${look}.jpg`;
+    video.src = `img/overhear${look}.mp4`;
+    update();
+  };
+  dark.addEventListener('change', dress);
+  button.addEventListener('click', () => {
+    stopped = !stopped;
+    update();
+  });
+  new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    update();
+  }, { threshold: 0.25 }).observe(button);
+  dress();
 }

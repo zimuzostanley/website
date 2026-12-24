@@ -26,6 +26,19 @@
 <main>
   <article>
     <div class="about">
+      <h2><img src="img/overhear.svg" alt="" width="40" height="40">Overhear</h2>
+      <p>Languages, by listening to short stories. Tap a word you don’t know and carry on.</p>
+      <p class="stores"><a href="https://play.google.com/store/apps/details?id=here.overhear"><img src="img/google-play.svg" alt="Get it on Google Play" width="152" height="45"></a><a href="https://apps.apple.com/app/id6841901808"><img src="img/app-store.svg" alt="Download on the App Store" width="135" height="45"></a></p>
+    </div>
+    <div class="try">
+      <button id="overhear" class="clip" type="button" aria-label="Pause the video">
+        <video muted loop playsinline width="600" height="872" aria-label="Choosing a story, listening to it, and tapping a word to see what it means"></video>
+      </button>
+    </div>
+  </article>
+
+  <article>
+    <div class="about">
       <h2><img src="img/overboard.svg" alt="" width="40" height="40">Overboard</h2>
       <p>Chess. Play the computer or bring your own games, find the move you missed, and have it explained.</p>
       <a href="https://overboard.coach">overboard.coach</a>
@@ -70,18 +83,6 @@
       <svg id="curve" viewBox="0 0 280 200" role="img" aria-label="The curve y equals x squared, with a line touching it"></svg>
       <input id="x" type="range" min="-2" max="2" step="0.1" value="0.5" aria-label="Where the line touches the curve">
       <p id="curve-say" role="status"></p>
-    </div>
-  </article>
-
-  <article>
-    <div class="about">
-      <h2><img src="img/overhear.svg" alt="" width="40" height="40">Overhear</h2>
-      <p>Languages, by listening to short stories. Tap a word you don’t know and carry on.</p>
-      <p class="stores"><a href="https://play.google.com/store/apps/details?id=here.overhear">Android</a><a href="https://apps.apple.com/app/id6841901808">iPhone</a></p>
-    </div>
-    <div class="try">
-      <p id="story" class="story" lang="ru"></p>
-      <p id="story-say" role="status">Tap a word.</p>
     </div>
   </article>
 </main>
